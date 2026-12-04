@@ -1,6 +1,5 @@
 # Fiche acteur, <NOM DE L'ACTEUR>
 
-**Date de rédaction**
 **Niveau de confiance global** (faible, moyen, élevé) et pourquoi
 **Sources principales** (rapports publics, avec liens)
 

@@ -41,9 +41,9 @@ Les secrets sont générés sur la VM par `infra/generate_env.sh` et ne sont jam
 
 ## Analyses produites
 
-| Fiche | Sujet | Date |
-|---|---|---|
-| à venir | | |
+| Fiche | Sujet |
+|---|---|
+| [Amadey](reports/fiche_amadey.md) | Fiche capacité, chargeur observé dans le lab RedLine, mode opératoire ATT&CK et détections |
 
 Les fiches sont dans `reports/` et suivent le modèle `reports/MODELE_fiche_acteur.md`.
 

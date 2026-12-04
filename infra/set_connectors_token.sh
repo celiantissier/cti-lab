@@ -10,6 +10,9 @@ DIR=/opt/opencti/docker
 ENV="$DIR/.env"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
+grep -q '^ALIENVAULT_PULSE_START_TIMESTAMP=' "$ENV" || \
+  echo "ALIENVAULT_PULSE_START_TIMESTAMP=$(date -u -d '30 days ago' +%Y-%m-%dT00:00:00Z)" >> "$ENV"
+
 grep -q '^CONNECTOR_MISP_FEED_ID=' "$ENV" || \
   echo "CONNECTOR_MISP_FEED_ID=$(cat /proc/sys/kernel/random/uuid)" >> "$ENV"
 

@@ -41,8 +41,8 @@ services:
       ALIENVAULT_TLP: White
       ALIENVAULT_CREATE_OBSERVABLES: "true"
       ALIENVAULT_CREATE_INDICATORS: "true"
-      # Date récente pour ne pas importer des années de pulses
-      ALIENVAULT_PULSE_START_TIMESTAMP: 2026-11-01T00:00:00Z
+      # Fenêtre récente calculée à l'installation (generate_env.sh), pour ne pas importer des années de pulses
+      ALIENVAULT_PULSE_START_TIMESTAMP: "${ALIENVAULT_PULSE_START_TIMESTAMP}"
       ALIENVAULT_REPORT_TYPE: threat-report
       ALIENVAULT_REPORT_STATUS: New
       ALIENVAULT_ENABLE_RELATIONSHIPS: "true"
@@ -65,8 +65,8 @@ services:
       MISP_FEED_SOURCE_TYPE: url
       MISP_FEED_URL: https://www.circl.lu/doc/misp/feed-osint/
       MISP_FEED_SSL_VERIFY: "true"
-      # Événements récents seulement, pour garder une base légère
-      MISP_FEED_IMPORT_FROM_DATE: 2026-01-01
+      # Événements de la dernière année seulement, pour garder une base légère
+      MISP_FEED_IMPORT_FROM_DATE: "P365D"
       MISP_FEED_CREATE_REPORTS: "true"
       MISP_FEED_REPORT_TYPE: misp-event
       MISP_FEED_CREATE_INDICATORS: "true"
