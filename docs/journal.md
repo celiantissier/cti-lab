@@ -16,4 +16,13 @@
 * Ajout du flux MISP OSINT du CIRCL (connecteur misp-feed), limité aux événements de la dernière année.
 * Le connecteur MISP plantait au démarrage (`Invalid ISO-8601 datetime`). Cause, les dates non entre guillemets dans le fichier YAML étaient interprétées comme des dates par docker compose, puis réécrites au format `AAAA-MM-JJ 00:00:00 +0000 UTC`. Correction, mise entre guillemets des dates du connecteur MISP et du connecteur AlienVault, qui recevait la même valeur déformée.
 
+## Étape 3, première analyse dans la plateforme
+
+* Création du rapport « RedLine, analyse mémoire d'un poste infecté par Amadey » à partir du write-up de dfir-notes.
+* Ajout du malware Amadey (importé par MITRE, S1025) et de quatre techniques ATT&CK, puis création de trois observables, l'IP de commande, l'URL de la passerelle et le fichier oneetx.exe. Indicateurs générés pour l'IP et l'URL seulement.
+* Recherche préalable de chaque observable dans la base. Aucun n'était connu des flux AlienVault et MISP.
+* Sept relations tracées dans le graphe du rapport. Pour T1071.001, OpenCTI a signalé une relation MITRE existante. Les trois autres techniques n'étaient pas reliées à Amadey dans la base et ont été ajoutées à partir des preuves.
+* Erreur corrigée en cours de route, les dates d'observation proposées par défaut étaient celles de la saisie. Remplacées par celles de la capture mémoire.
+* La vue matrice a révélé la nouvelle organisation d'ATT&CK, avec Stealth et Defense Impairment à la place de Defense Evasion. Le write-up a été mis à jour en conséquence.
+
 <!-- Ajouter ici chaque étape, chaque erreur rencontrée et sa solution. C'est la partie la plus utile en entretien. -->
